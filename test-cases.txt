@@ -1,0 +1,51 @@
+TC1
+Summary: Verify catalog products and displayed information. 
+Covers: AC-04.1, AC-04.2, AC-04.3, AC-04.4
+Preconditions: User is logged is successfully as standard_user and is on the Catalog page.
+Steps:
+1. Verify that all six products are displayed in alphabetical order.
+2. Verify that each product displays a picture, name, description, price and stock quantity.
+3. Verify that all prices are displayed in dollars with two decimal places.
+4. Verify that each product has an "Add to cart" button.
+Test data: standard_user credentials.
+Expected result: All six products are displayed in alphabetical order with all required information. Prices follow the $0.00 format, and each product has an "Add to cart" button.
+
+TC2
+Summary: Verify adding products to the cart and updating the cart counter.
+Covers: AC-05.1, AC-05.2, AC-05.3
+Preconditions: User is logged in successfully as standard_user, is on the Catalog page, the cart is empty, and the Cart link in the header does not display a number.
+Steps:
+1. Click the "Add to cart" button for Strawberry.
+2. Verify that the button briefly displays "Added ✓".
+3. Verify that the Cart link displays 1.
+4. Click the "Add to cart" button for Strawberry again.
+5. Verify that the button briefly displays "Added ✓".
+6. Verify that the Cart link displays 2.
+7. Open the Cart and verify that Strawberry has a quantity of 2.
+Test data: standard_user credentials; Product: Strawberry; Quantity: 2.
+Expected result: The first click adds one Strawberry to the cart, and the second click increases its quantity to 2. The button briefly displays "Added ✓" after each click. The Cart counter displays the total number of items.
+
+TC3 
+Summary: Verify that setting a product quantity to the boundary value of 0 removes it from the cart.
+Covers: AC-06.2, AC-06.3, AC-06.5
+Preconditions: User is logged in successfully as standard_user, is on the Cart page, and the cart contains one Strawberry with a quantity of 1.
+Steps:
+1. Change the Strawberry quantity from 1 to 0.
+2. Verify that Strawberry is removed from the cart.
+3. Verify that the cart displays "Your cart is empty."
+4 Verify that a link to the Catalog is displayed.
+Test data: standard_user credentials; Product: Strawberry; Initial quantity: 1; Boundary value: 0.
+Expected result: Setting the quantity to 0 removes Strawberry from the cart. The cart displays "Your cart is empty." with a link to the Catalog.
+
+TC4
+Summary: Verify that checkout is rejected when an invalid email address is entered (Negative Test).
+Covers: AC-07.1, AC-07.2
+Preconditions: User is logged in successfully as standard_user, is on the Checkout page, and the cart contains at least one product.
+Steps:
+1. Enter a valid full name.
+2. Enter an invalid email address.
+3. Leave the delivery address empty.
+4. Attempt to place the order.
+5. Verify that the order is not placed.
+Test data: standard_user credentials; Full name: Jaqueline Ristow; Email: jaqueline@invalid; Delivery address: empty.
+Expected result: The system rejects the checkout because the email address is invalid. No order is placed.

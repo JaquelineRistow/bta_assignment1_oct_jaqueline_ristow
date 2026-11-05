@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+# made by the workflow
+collection.json
+newman-results.xml
