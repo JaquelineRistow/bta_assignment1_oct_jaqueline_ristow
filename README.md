@@ -1,22 +1,30 @@
-Student name: Jaqueline Ristow
-Assignment: Assignment 1 Postman and Test cases
+**Author:** Jaqueline Ristow
 
-# Assignment 1
+# BTA Fresh Market – API Testing with Postman & Newman
 
-Test cases for the buying journey on BTA Fresh Market, a Postman script that tests its products API, and the GitHub hand-in.
+This project focuses on API testing for the BTA Fresh Market application. It includes test case design, automated API tests using Postman, and continuous test execution with Newman and GitHub Actions.
 
-## What is in this repository
+## Project Structure
 
-| File | What it is |
+| File | Description |
 |---|---|
-| `README.md` | This file. Change line 1 to your full name. Line 2 stays as it is. |
-| `test-cases.txt` | Part 1: your four test cases, TC1 to TC4, one labelled line per field. |
-| `postman/assignment1-postman-fruit.js` | Part 2: your Postman test script. |
-| `.github/` | Part 3: runs your Postman tests on GitHub each time you push. Do not edit it. |
+| `README.md` | Project overview and documentation. |
+| `test-cases.txt` | Four test cases (TC1–TC4) covering the BTA Fresh Market buying journey. |
+| `postman/assignment1-postman-fruit.js` | Automated API tests validating the products endpoint and product data. |
+| `.github/` | GitHub Actions workflow for automated test execution using Newman. |
 
-## How the check works
+## Tools & Technologies
 
-Every push starts a run in the **Actions** tab. It wraps your script in a request to `GET /v1/products` and runs it with Newman,
-Postman's command-line runner. **Green** means all your tests passed. **Red**: open the run and read which test failed.
+- Postman
+- Newman
+- GitHub Actions
+- REST API
+- API Testing
 
-Name this repository `bta_assignment1_oct_` followed by your name in lower case with underscores, and add `AndreAcademy` as a collaborator.
+## Test Execution
+
+The GitHub Actions workflow automatically runs whenever changes are pushed to the repository.
+
+The workflow executes the Postman test script using Newman against the BTA Fresh Market products API (`GET /v1/products`).
+
+A successful run confirms that all automated assertions passed. If a test fails, the GitHub Actions logs provide details to help identify the issue.
